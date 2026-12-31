@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rewind Session Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">QODER AGENT SDK · LOCAL SESSION</p>
+          <h1>Rewind Session Studio</h1>
+          <p class="subtitle">
+            查看完整消息流，选择任意历史输入，预览影响后从该点重新对话。
+          </p>
+        </div>
+        <div class="status-stack">
+          <span id="connection-status" class="status-pill">正在连接</span>
+          <span id="phase-status" class="phase-pill">starting</span>
+        </div>
+      </header>
+
+      <section class="session-meta panel">
+        <div>
+          <span class="meta-label">SESSION</span>
+          <code id="session-id">等待初始化…</code>
+        </div>
+        <div>
+          <span class="meta-label">WORKSPACE</span>
+          <code id="workspace">—</code>
+        </div>
+        <div>
+          <span class="meta-label">MESSAGES</span>
+          <strong id="message-count">0</strong>
+        </div>
+      </section>
+
+      <main>
+        <section id="error-banner" class="error-banner hidden"></section>
+        <section id="timeline" class="timeline" aria-live="polite">
+          <div class="empty-state panel">
+            <span class="empty-icon">↳</span>
+            <h2>还没有会话消息</h2>
+            <p>从下方发送第一条输入，消息和工具事件会实时出现在这里。</p>
+          </div>
+        </section>
+      </main>
+
+      <form id="composer" class="composer panel">
+        <textarea
+          id="message-input"
+          rows="3"
+          placeholder="输入一条消息，例如：把 demo.txt 的内容改成 version one"
+          required
+        ></textarea>
+        <div class="composer-actions">
+          <span id="composer-hint">⌘/Ctrl + Enter 发送</span>
+          <button id="send-button" class="primary-button" type="submit">
+            <span>发送消息</span><span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <dialog id="edit-dialog" class="edit-dialog">
+      <form method="dialog" class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow">EDIT FROM HISTORY</p>
+            <h2>二次编辑用户输入</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="关闭">×</button>
+        </header>
+
+        <div class="target-row">
+          <span>目标消息</span>
+          <code id="edit-target-id"></code>
+        </div>
+        <textarea id="edit-input" rows="7" required></textarea>
+
+        <div id="preview-panel" class="preview-panel hidden"></div>
+        <div id="dialog-error" class="dialog-error hidden"></div>
+
+        <footer class="dialog-actions">
+          <button id="preview-button" class="secondary-button" type="button">
+            1. 预览 Rewind
+          </button>
+          <button
+            id="apply-button"
+            class="primary-button"
+            type="button"
+            disabled
+          >
+            2. 回退并发送编辑内容
+          </button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

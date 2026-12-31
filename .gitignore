@@ -1,0 +1,72 @@
+# ==================== Documents ====================
+
+docs/
+
+# ==================== Build Outputs ====================
+
+/bin/
+/build/
+/dist/
+/out/
+
+# Compiled binaries and shared libraries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.a
+*.o
+
+# ==================== Testing & Coverage ====================
+
+*.test
+*.out
+*.prof
+*.pprof
+coverage.txt
+coverage.html
+coverage.xml
+/coverage/
+
+# ==================== Go Workspace ====================
+
+go.work
+go.work.sum
+
+# ==================== Environment & Secrets ====================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+# ==================== Logs & Temporary Files ====================
+
+*.log
+*.tmp
+*.swp
+*.swo
+*.bak
+
+/logs/
+/tmp/
+/temp/
+/.cache/
+
+# ==================== IDE & Editors ====================
+
+.idea/
+.vscode/
+*.iml
+
+# ==================== OS Generated Files ====================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==================== Dependencies ====================
+
+# Uncomment if the project does not commit vendored dependencies
+# /vendor/
